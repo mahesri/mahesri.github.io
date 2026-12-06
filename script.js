@@ -144,3 +144,124 @@
     showSlide(0);
     setPaused(paused);
 })();
+
+
+(() => {
+    const slideshow = document.getElementById("about-slideshow");
+    if (!slideshow) return;
+
+    // Add photos here and place their files in Assets/about/.
+    const photos = [
+        { src: "Assets/img-about.png", alt: "Riyadi's profile" }
+        // { src: "Assets/about/about-02.jpg", alt: "Riyadi at an event" },
+        // { src: "Assets/about/about-03.jpg", alt: "Riyadi working on a project" }
+    ];
+
+    const firstImage = slideshow.querySelector("img");
+    if (!firstImage || photos.length === 0) return;
+
+    const slides = photos.map((photo, index) => {
+        const image = index === 0 ? firstImage : document.createElement("img");
+        image.src = photo.src;
+        image.alt = photo.alt;
+        image.loading = index === 0 ? "eager" : "lazy";
+        image.decoding = "async";
+        image.classList.add("about-slide");
+        image.classList.toggle("is-active", index === 0);
+        image.setAttribute("aria-hidden", String(index !== 0));
+        if (index > 0) slideshow.append(image);
+        return image;
+    });
+
+    if (slides.length < 2) return;
+
+    const controls = document.createElement("div");
+    controls.className = "about-slideshow-controls";
+    controls.setAttribute("aria-label", "Slideshow controls");
+
+    const makeButton = (label, text) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "about-slide-control";
+        button.setAttribute("aria-label", label);
+        button.textContent = text;
+        return button;
+    };
+
+    const previous = makeButton("Previous photo", "‹");
+    const next = makeButton("Next photo", "›");
+    const pauseButton = makeButton("Pause slideshow", "Ⅱ");
+    const dots = document.createElement("div");
+    dots.className = "about-slide-dots";
+    dots.setAttribute("aria-label", "Choose a photo");
+    const dotButtons = photos.map((photo, index) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "about-slide-dot";
+        dot.setAttribute("aria-label", "Show photo " + (index + 1));
+        if (index === 0) {
+            dot.classList.add("is-active");
+            dot.setAttribute("aria-current", "true");
+        }
+        dots.append(dot);
+        return dot;
+    });
+    controls.append(previous, dots, pauseButton, next);
+    slideshow.append(controls);
+
+    let activeIndex = 0;
+    let timer = null;
+    let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const stopTimer = () => {
+        if (timer !== null) window.clearInterval(timer);
+        timer = null;
+    };
+
+    const showSlide = (index) => {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, slideIndex) => {
+            const active = slideIndex === activeIndex;
+            slide.classList.toggle("is-active", active);
+            slide.setAttribute("aria-hidden", String(!active));
+        });
+        dotButtons.forEach((dot, dotIndex) => {
+            const active = dotIndex === activeIndex;
+            dot.classList.toggle("is-active", active);
+            if (active) dot.setAttribute("aria-current", "true");
+            else dot.removeAttribute("aria-current");
+        });
+    };
+
+    const startTimer = () => {
+        stopTimer();
+        if (!paused && !document.hidden) {
+            timer = window.setInterval(() => showSlide(activeIndex + 1), 5000);
+        }
+    };
+
+    const setPaused = (value) => {
+        paused = value;
+        pauseButton.textContent = paused ? "▶" : "Ⅱ";
+        pauseButton.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+        if (paused) stopTimer();
+        else startTimer();
+    };
+
+    previous.addEventListener("click", () => { showSlide(activeIndex - 1); startTimer(); });
+    next.addEventListener("click", () => { showSlide(activeIndex + 1); startTimer(); });
+    dotButtons.forEach((dot, index) => dot.addEventListener("click", () => {
+        showSlide(index);
+        startTimer();
+    }));
+    pauseButton.addEventListener("click", () => setPaused(!paused));
+    slideshow.addEventListener("mouseenter", stopTimer);
+    slideshow.addEventListener("mouseleave", startTimer);
+    slideshow.addEventListener("focusin", stopTimer);
+    slideshow.addEventListener("focusout", (event) => {
+        if (!slideshow.contains(event.relatedTarget)) startTimer();
+    });
+    document.addEventListener("visibilitychange", () => document.hidden ? stopTimer() : startTimer());
+
+    setPaused(paused);
+})();
