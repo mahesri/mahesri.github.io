@@ -1647,7 +1647,7 @@ body { background: var(--bg); color: var(--text); }
 }
 
 .about-slideshow-controls[hidden] { display: none; }
-.about-slideshow-controls button {
+.about-slideshow-controls > button {
   display: grid;
   place-items: center;
   width: 38px;
@@ -1663,11 +1663,11 @@ body { background: var(--bg); color: var(--text); }
   backdrop-filter: blur(8px);
 }
 
-.about-slideshow-controls button:hover { background: var(--primary); color: #101018; }
-.about-slideshow-controls button:focus-visible,
+.about-slideshow-controls > button:hover { background: var(--primary); color: #101018; }
+.about-slideshow-controls > button:focus-visible,
 .about-slide-dot:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .about-slide-dots { display: flex; align-items: center; justify-content: center; gap: .5rem; }
-.about-slide-dot {
+.about-slide-dot { cursor: pointer;
   width: 9px;
   height: 9px;
   padding: 0;
@@ -1680,7 +1680,7 @@ body { background: var(--bg); color: var(--text); }
 @media (max-width: 760px) {
   .about-slideshow { aspect-ratio: 4 / 3; max-height: 420px; }
   .about-slideshow-controls { right: .6rem; bottom: .6rem; left: .6rem; }
-  .about-slideshow-controls button { width: 36px; height: 36px; }
+  .about-slideshow-controls > button { width: 36px; height: 36px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
