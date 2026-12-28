@@ -61,10 +61,7 @@
             contactForm.reset();
         } catch (error) {
             console.error("EmailJS contact form error:", error);
-            const detail = error?.text || error?.message;
-            formStatus.textContent = detail
-                ? "Message not sent: " + detail
-                : "Sorry, your message could not be sent. Please try again in a moment.";
+            formStatus.textContent = "Sorry, your message could not be sent. Please try again in a moment.";
         } finally {
             if (submitButton) {
                 submitButton.disabled = false;
@@ -145,6 +142,30 @@
     setPaused(paused);
 })();
 
+/* Render Feather icons */
+if (window.feather) window.feather.replace();
+
+/* Highlight the nav link of the section currently in view */
+(() => {
+    const links = Array.from(document.querySelectorAll(".navbar-nav .nav-link"));
+    const sections = links
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((link) => {
+                const active = link.getAttribute("href") === "#" + entry.target.id;
+                link.classList.toggle("active", active);
+                if (active) link.setAttribute("aria-current", "true");
+                else link.removeAttribute("aria-current");
+            });
+        });
+    }, { rootMargin: "-45% 0px -54% 0px" });
+    sections.forEach((section) => observer.observe(section));
+})();
 
 (() => {
     const slideshow = document.getElementById("about-slideshow");
@@ -152,7 +173,7 @@
 
     // Add photos here and place their files in Assets/about/.
     const photos = [
-        { src: "Assets/img-about.png", alt: "Riyadi's profile" }
+        { src: "Assets/img-about.webp", alt: "Riyadi's profile" }
         // { src: "Assets/about/about-02.jpg", alt: "Riyadi at an event" },
         // { src: "Assets/about/about-03.jpg", alt: "Riyadi working on a project" }
     ];
