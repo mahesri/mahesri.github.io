@@ -1,11 +1,11 @@
 (() => {
   const words = {
     "Language":"Bahasa","Home":"Beranda","About Me":"Tentang Saya","Services":"Layanan","Contact":"Kontak",
-    "PHP DEVELOPER · CONTENT CREATOR · TECH ENTHUSIAST":"DEVELOPER PHP · KREATOR KONTEN · ANTUSIAS TEKNOLOGI",
-    "I Build for the Web.":"Saya membangun solusi digital.","I Create for People.":"Saya berbagi cerita lewat konten.",
-    "Hello, I'm Riyadi — a PHP developer and content creator. I build web experiences and create content, sharing ideas shaped by technology and creativity.":"Hai, saya Riyadi—developer PHP dan kreator konten. Saya membuat website dan konten yang memadukan teknologi, kreativitas, dan ide-ide yang dekat dengan keseharian.",
-    "Explore My Services":"Lihat Layanan Saya","More About Me":"Kenali Saya","Contact Me":"Mari Terhubung",
-    "GET TO KNOW ME":"KENALI SAYA","Code, Content & Curiosity":"Antara Kode, Konten, dan Rasa Ingin Tahu",
+    "PHP DEVELOPER · CONTENT CREATOR · TECH ENTHUSIAST":"DEVELOPER PHP · KREATOR KONTEN · SEORANG ANTUSIAS TEKNOLOGI",
+    "I Build for the Web.":"Membangun solusi digital.","I Create for People.":"Berbagi cerita lewat konten.",
+    "Hello, I'm Readi — a PHP developer and content creator. I build web experiences and create content, sharing ideas shaped by technology and creativity.":"Hai, saya Readi — developer PHP dan kreator konten. Saya membuat website dan konten yang memadukan teknologi, kreativitas, dan ide-ide yang dekat dengan keseharian.",
+    "Explore My Services":"Lihat Layanan Saya","More About Me":"Kenalan Yuk","Contact Me":"Mari Terhubung",
+    "GET TO KNOW ME":"KENALAN YUK","Code, Content & Curiosity":"Antara Kode, Konten, dan Rasa Ingin Tahu",
     "Readi here. I am a PHP developer, content creator, and tech enthusiast with more than six years of experience in social media. My work in the creative industry has also helped me develop skills in copywriting, digital content, and communication.":"Hai, saya Readi. Saya developer PHP dan kreator konten, dengan pengalaman lebih dari enam tahun di bidang media sosial. Pengalaman di industri kreatif juga mengasah kemampuan saya dalam copywriting, produksi konten digital, dan komunikasi.",
     "I am also completing my bachelor's degree in Informatics Engineering. My interest in technology began in 2019, when I started exploring how to build web-based systems.":"Saya juga sedang menyelesaikan studi S1 Teknik Informatika. Ketertarikan saya pada teknologi tumbuh sejak 2019, saat saya mulai belajar membangun sistem berbasis web.",
     "I enjoy combining creative ideas with technical solutions to create meaningful digital experiences.":"Saya senang menggabungkan ide kreatif dan solusi teknologi untuk menghadirkan pengalaman digital yang berguna dan berkesan.","Let's connect":"Mari terhubung",
@@ -24,6 +24,8 @@
     "04 · PHOTOGRAPHY":"04 · FOTOGRAFI","Photo & Event Work":"Fotografi & Acara","Product, wedding, and event photography documentation.":"Dokumentasi fotografi produk, pernikahan, dan berbagai acara.",
     "Your Name":"Nama","Enter your name":"Masukkan nama","Email Address":"Email","Phone Number (Optional)":"Nomor telepon (opsional)","Enter your phone number":"Masukkan nomor telepon","Your Message":"Pesan","Tell me about your project":"Ceritakan sedikit tentang proyek Anda","Send a Message":"Kirim pesan",
     "Creative ideas. Thoughtful solutions. Meaningful experiences.":"Ide segar, solusi tepat, pengalaman digital yang berkesan.",
+    "Sending your message…":"Mengirim pesan…","Thanks! Your message was sent. I’ll get back to you soon.":"Terima kasih! Pesan Anda sudah terkirim. Saya akan segera membalasnya.",
+    "Sorry, your message could not be sent. Please try again in a moment.":"Maaf, pesan belum terkirim. Silakan coba lagi sebentar lagi.","The email service is unavailable right now. Please try again later.":"Layanan email sedang tidak tersedia. Silakan coba lagi nanti.",
     "Riyadi. All rights reserved.":"Riyadi. Hak cipta dilindungi.",
     "Open navigation menu":"Buka menu navigasi","Close navigation menu":"Tutup menu navigasi","Main navigation":"Navigasi utama","Scroll to About Me":"Gulir ke Tentang Saya",
     "Selected project work":"Pilihan proyek","Previous project":"Proyek sebelumnya","Choose a project":"Pilih proyek","Show project 1":"Tampilkan proyek 1","Show project 2":"Tampilkan proyek 2","Show project 3":"Tampilkan proyek 3","Show project 4":"Tampilkan proyek 4","Pause slideshow":"Jeda tayangan","Play slideshow":"Putar tayangan"
@@ -48,5 +50,7 @@
   };
   select.addEventListener("change",()=>{lang=select.value;localStorage.setItem("site-language",lang);apply();});
   apply();
+  // script.js sets these labels in English whenever their state changes
+  document.querySelectorAll("#hamburger-menu,[data-project-pause]").forEach(el=>new MutationObserver(()=>{const v=el.getAttribute("aria-label");if(!attrs[v])return;el.dataset.englishAria=v;if(lang==="id")el.setAttribute("aria-label",attrs[v]);}).observe(el,{attributes:true,attributeFilter:["aria-label"]}));
   const status=document.getElementById("form-status");if(status)new MutationObserver(()=>{const raw=status.textContent.trim();if(lang==="id"){const match=Object.entries(words).find(([en])=>en===raw);if(match&&match[1]!==raw)status.textContent=match[1];}else{const match=Object.entries(words).find(([,id])=>id===raw);if(match)status.textContent=match[0];}}).observe(status,{childList:true,characterData:true,subtree:true});
 })();

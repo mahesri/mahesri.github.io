@@ -61,10 +61,7 @@
             contactForm.reset();
         } catch (error) {
             console.error("EmailJS contact form error:", error);
-            const detail = error?.text || error?.message;
-            formStatus.textContent = detail
-                ? "Message not sent: " + detail
-                : "Sorry, your message could not be sent. Please try again in a moment.";
+            formStatus.textContent = "Sorry, your message could not be sent. Please try again in a moment.";
         } finally {
             if (submitButton) {
                 submitButton.disabled = false;
@@ -143,4 +140,29 @@
 
     showSlide(0);
     setPaused(paused);
+})();
+
+/* Render Feather icons */
+if (window.feather) window.feather.replace();
+
+/* Highlight the nav link of the section currently in view */
+(() => {
+    const links = Array.from(document.querySelectorAll(".navbar-nav .nav-link"));
+    const sections = links
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((link) => {
+                const active = link.getAttribute("href") === "#" + entry.target.id;
+                link.classList.toggle("active", active);
+                if (active) link.setAttribute("aria-current", "true");
+                else link.removeAttribute("aria-current");
+            });
+        });
+    }, { rootMargin: "-45% 0px -54% 0px" });
+    sections.forEach((section) => observer.observe(section));
 })();
